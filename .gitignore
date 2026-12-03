@@ -5,3 +5,8 @@ __pycache__/
 output/
 *.py[cod]
 
+history/
+
+# React UI: dependencies and build output (run npm install / npm run build in web/)
+web/node_modules/
+web/dist/
