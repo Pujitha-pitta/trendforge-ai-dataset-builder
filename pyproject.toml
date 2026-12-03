@@ -1,0 +1,21 @@
+# Used by Vercel to deploy the live demo. Local installs use requirements.txt;
+# keep the dependency lists in both files the same.
+[project]
+name = "trendforge"
+version = "3.0.0"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31,<3",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "openai>=1.30,<3",
+    "python-dotenv>=1.0,<2",
+    "pandas>=2.0,<3",
+]
+
+[tool.vercel]
+entrypoint = "server:app"
+
+[tool.vercel.scripts]
+# Builds the React interface into web/dist before the server is deployed.
+build = "python build_web.py"

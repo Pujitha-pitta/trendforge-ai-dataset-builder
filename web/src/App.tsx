@@ -69,7 +69,7 @@ export default function App() {
           </div>
         )}
         {result ? (
-          <Results key={result.generated_at + result.label} result={result} />
+          <Results key={result.generated_at + result.label} result={result} hosted={config?.hosted ?? false} />
         ) : (
           !loading && (
             <section className="empty">

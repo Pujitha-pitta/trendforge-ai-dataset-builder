@@ -5,11 +5,13 @@ import Kaggle from "./Kaggle";
 import Trends from "./Trends";
 import { dateSpan, download, fmtWhen, text, toCSV } from "./format";
 import type { CollectResult } from "./types";
-import { Alert, Metric } from "./ui";
+import { Alert, ExternalLink, Metric } from "./ui";
 
 type Tab = "Table" | "Charts" | "Trends" | "Sources";
 
-export default function Results({ result }: { result: CollectResult }) {
+const REPO = "https://github.com/Pujitha-pitta/trendforge-ai-dataset-builder";
+
+export default function Results({ result, hosted }: { result: CollectResult; hosted: boolean }) {
   const { rows, info, slug } = result;
   const [search, setSearch] = useState("");
   const [picked, setPicked] = useState<string[]>([]);
@@ -150,7 +152,18 @@ export default function Results({ result }: { result: CollectResult }) {
         )}
       </div>
 
-      <Kaggle result={result} />
+      {hosted ? (
+        <section className="kaggle">
+          <h2>Prepare for Kaggle</h2>
+          <p className="caption">
+            This is a live demo, so Kaggle packages aren't written here. Download the CSV above, or{" "}
+            <ExternalLink href={REPO}>run TrendForge on your computer</ExternalLink> to create a ready-to-upload Kaggle package.
+            Trend history in this demo is temporary.
+          </p>
+        </section>
+      ) : (
+        <Kaggle result={result} />
+      )}
     </div>
   );
 }

@@ -16,6 +16,7 @@ export interface Provider {
 
 export interface Config {
   max_records: number;
+  hosted: boolean;
   sources: SourceInfo[];
   github_token: boolean;
   default_provider: string;

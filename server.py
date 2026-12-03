@@ -38,7 +38,17 @@ from trendforge import (
     prepare_kaggle_package,
 )
 
+import history
+import trendforge
+
 load_dotenv()
+
+# Hosted demos (Vercel sets VERCEL=1) can only write under /tmp, and that disk is temporary.
+HOSTED = bool(os.getenv("VERCEL") or os.getenv("TRENDFORGE_HOSTED"))
+DATA_DIR = os.getenv("TRENDFORGE_DATA_DIR", "/tmp/trendforge" if os.getenv("VERCEL") else "")
+if DATA_DIR:
+    history.HISTORY_DB = Path(DATA_DIR) / "history" / "trendforge.db"
+    trendforge.OUTPUT = Path(DATA_DIR) / "output"
 
 WEB_DIST = Path(__file__).parent / "web" / "dist"
 CACHE_TTL_SECONDS = 900
@@ -124,6 +134,7 @@ def config() -> dict[str, Any]:
     """Sources, AI providers, and limits the UI needs. Never includes key values."""
     return {
         "max_records": MAX_RECORDS,
+        "hosted": HOSTED,
         "sources": [{"name": name, "slug": spec.slug, "max_count": spec.max_count} for name, spec in SOURCE_REGISTRY.items()],
         "github_token": bool(os.getenv("GITHUB_TOKEN", "").strip()),
         "default_provider": DEFAULT_AI_PROVIDER,
@@ -255,6 +266,8 @@ def trends(snapshot_id: int, older_id: int | None = None) -> dict[str, Any]:
 @app.post("/api/kaggle")
 def kaggle(request: KaggleRequest) -> dict[str, Any]:
     """Write a Kaggle package locally. Nothing is uploaded."""
+    if HOSTED:
+        raise HTTPException(403, "Kaggle packaging runs on your own computer. Run TrendForge locally to use it.")
     if not request.username.strip() or not request.slug.strip():
         raise HTTPException(400, "Enter your Kaggle username and a dataset slug first.")
     rows = load_snapshot(request.snapshot_id) if request.snapshot_id is not None else request.rows

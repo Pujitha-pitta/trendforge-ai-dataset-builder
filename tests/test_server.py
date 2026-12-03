@@ -162,6 +162,14 @@ def test_kaggle_package_and_overwrite(client, tmp_path):
     assert client.post("/api/kaggle", json={**payload, "overwrite": True}).status_code == 200
 
 
+def test_hosted_demo_disables_kaggle(client, monkeypatch):
+    assert client.get("/api/config").json()["hosted"] is False
+    monkeypatch.setattr(server, "HOSTED", True)
+    assert client.get("/api/config").json()["hosted"] is True
+    response = client.post("/api/kaggle", json={"rows": [{"id": 1}], "username": "a", "slug": "b", "source_label": "x"})
+    assert response.status_code == 403
+
+
 def test_cache_headers(client):
     assert client.get("/api/config").headers["cache-control"] == "no-store"
     assert client.get("/").headers["cache-control"] == "no-cache"
