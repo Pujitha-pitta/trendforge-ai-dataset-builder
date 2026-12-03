@@ -1,5 +1,7 @@
 # TrendForge — Multi-Source Dataset Studio
 
+**Live demo: [trendforge-ai-dataset-builder.vercel.app](https://trendforge-ai-dataset-builder.vercel.app)**
+
 TrendForge collects point-in-time snapshots from eight public topic-search APIs, plus location-based Open-Meteo forecasts. It normalizes records into inspectable tables, optionally adds AI-generated topic labels and summaries, and prepares packages for Kaggle. Project Topic Search combines keyword-matched records from eight providers into one project-focused dataset. Every collection can be saved to local history, so TrendForge can show what changed between runs of the same search.
 
 ## What it does
@@ -122,6 +124,8 @@ Common fields include `id`, `type`, `title`, `url`, `domain`, `author`, `score`,
 AI annotations can be imperfect. They are separate from source fields and should be checked before being used for analysis. Each run is a point-in-time snapshot; scores and comments change over time.
 
 ## Deploy a live demo
+
+The live demo runs on [Vercel](https://vercel.com/) (free Hobby plan). Vercel detects the FastAPI app through `pyproject.toml`, runs `build_web.py` to build the interface, and redeploys on every push to `main`. To deploy your own copy, import the repository at vercel.com/new; no settings need changing. In the hosted demo, trend history is temporary and Kaggle packaging is turned off, because the server can only write to temporary storage; run TrendForge locally for those features.
 
 The included `Dockerfile` builds the interface and runs the server in one container, so any host that runs Docker images can serve TrendForge. To run the container locally:
 

@@ -160,7 +160,11 @@ export default function BuildForm({ config, loading, onSubmit }: Props) {
         <input type="checkbox" checked={saveHistory} onChange={(e) => setSaveHistory(e.target.checked)} />
         <span>
           Save to history
-          <small>Keeps this snapshot on this computer so Trends can compare it with later runs.</small>
+          <small>
+            {config.hosted
+              ? "Keeps this snapshot for a while so Trends can compare it with later runs. History in this demo is temporary."
+              : "Keeps this snapshot on this computer so Trends can compare it with later runs."}
+          </small>
         </span>
       </label>
 
